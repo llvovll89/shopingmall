@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "./assets/styles/font.css";
+
+@variant dark (.dark &);
+
+@theme {
+  --color-dark-bg: #000000;
+  --color-dark-surface: #0a0a0a;
+  --color-dark-text: #ffffff;
+  --color-light-bg: #ffffff;
+  --color-light-surface: #fafafa;
+  --color-light-text: #000000;
+}
+
+* {
+    font-family: "Pretendard", sans-serif;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-light-bg);
+    color: var(--color-light-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark {
+    color-scheme: dark;
+}
+
+.dark body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-dark-text);
+}
