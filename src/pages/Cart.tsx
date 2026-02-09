@@ -1,13 +1,9 @@
 import type { CartItem as CartItemType } from '../types/productDto';
 import CartItem from '../components/cart/CartItem';
+import { useCart } from '../context/CartContext';
 
-interface CartProps {
-  cartItems: CartItemType[];
-  onUpdateQuantity: (id: number, quantity: number) => void;
-  onRemove: (id: number) => void;
-}
-
-export default function Cart({ cartItems, onUpdateQuantity, onRemove }: CartProps) {
+export default function Cart() {
+  const { cartItems, updateQuantity, removeFromCart } = useCart();
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const shipping = subtotal > 0 ? 10 : 0;
   const total = subtotal + shipping;
@@ -42,8 +38,8 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemove }: CartProp
                 <CartItem
                   key={item.id}
                   item={item}
-                  onUpdateQuantity={onUpdateQuantity}
-                  onRemove={onRemove}
+                  onUpdateQuantity={(id, quantity) => updateQuantity(id.toString(), quantity)}
+                  onRemove={(id) => removeFromCart(id.toString())}
                 />
               ))}
             </div>

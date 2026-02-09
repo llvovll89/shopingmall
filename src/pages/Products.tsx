@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import type { Product } from '../types/productDto';
 import ProductList from '../components/product/ProductList';
+import { useCart } from '../context/CartContext';
 
 interface ProductsProps {
   products: Product[];
-  onAddToCart: (product: Product) => void;
 }
 
-export default function Products({ products, onAddToCart }: ProductsProps) {
+export default function Products({ products }: ProductsProps) {
+  const { addToCart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = ['all', ...Array.from(new Set(products.map(p => p.category.toLowerCase())))];
@@ -36,11 +37,10 @@ export default function Products({ products, onAddToCart }: ProductsProps) {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 md:px-6 py-2 text-xs md:text-sm font-medium capitalize transition-all ${
-                  selectedCategory === category
+                className={`px-4 md:px-6 py-2 text-xs md:text-sm font-medium capitalize transition-all ${selectedCategory === category
                     ? 'bg-black dark:bg-white text-white dark:text-black'
                     : 'text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white'
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -54,7 +54,10 @@ export default function Products({ products, onAddToCart }: ProductsProps) {
         </div>
 
         {/* Products Grid */}
-        <ProductList products={filteredProducts} onAddToCart={onAddToCart} />
+        <ProductList
+          products={filteredProducts}
+          onAddToCart={(product) => addToCart({ ...product, quantity: 1 })}
+        />
       </div>
     </div>
   );

@@ -1,13 +1,14 @@
 import type { Product } from '../types/productDto';
 import ProductCard from '../components/product/ProductCard';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useCart } from '../context/CartContext';
 
 interface HomeProps {
   products: Product[];
-  onAddToCart: (product: Product) => void;
 }
 
-export default function Home({ products, onAddToCart }: HomeProps) {
+export default function Home({ products }: HomeProps) {
+  const { addToCart } = useCart();
   const essentialProducts = products.slice(0, 3);
   const featuredProducts = products.slice(3, 7);
   const { t } = useLanguage();
@@ -80,7 +81,7 @@ export default function Home({ products, onAddToCart }: HomeProps) {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={onAddToCart}
+                    onAddToCart={(product) => addToCart({ ...product, quantity: 1 })}
                   />
                 ))}
               </div>
